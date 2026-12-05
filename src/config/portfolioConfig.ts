@@ -85,6 +85,14 @@ export interface EducationEntry {
   focusSummary: string;
 }
 
+export function resolveAssetUrl(src: string): string {
+  if (!src) return '';
+  if (/^(https?:|data:|blob:)/.test(src)) return src;
+  const normalized = src.replace(/^\/+/, '');
+  const base = import.meta.env.BASE_URL || './';
+  return base.endsWith('/') ? `${base}${normalized}` : `${base}/${normalized}`;
+}
+
 export const portfolioConfig = {
   personal: {
     fullName: 'Sahil Ranabhat',

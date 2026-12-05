@@ -32,8 +32,13 @@ To receive direct form submissions without a custom server:
 1. Create a free form endpoint on Formspree or Web3Forms.
 2. Paste the endpoint URL into `portfolioConfig.contact.contactFormEndpoint`.
 
-## 5. Running Locally & Free Deployment (Vercel / Netlify)
+## 5. Running Locally & Deployment (GitHub Pages / Vercel / Netlify)
 - Install dependencies: `npm install`
 - Run locally: `npm run dev`
-- Production build: `npm run build` (outputs to `dist/`)
+- Production build: `npm run build` (outputs to `dist/` with relative `./` asset paths for GitHub Pages)
+- **GitHub Pages (important — avoids blank white page)**:
+  1. Do **not** set Pages Source to "Deploy from a branch (`main` / `root`)" — GitHub cannot run unbuilt `.tsx` source files directly.
+  2. Push your repository to GitHub (the included `.github/workflows/deploy.yml` builds `dist/` automatically).
+  3. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+  4. Re-run or push to `main` so the **Deploy Portfolio to GitHub Pages** workflow publishes `dist/`.
 - **Vercel / Netlify**: Connect the repository, keep build command `npm run build` and output directory `dist`.

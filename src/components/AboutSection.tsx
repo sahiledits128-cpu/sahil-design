@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { portfolioConfig } from '../config/portfolioConfig';
+import { portfolioConfig, resolveAssetUrl } from '../config/portfolioConfig';
 
 export function AboutSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -27,7 +27,7 @@ export function AboutSection() {
             <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0C0D12]">
               {portfolioConfig.personal.profileImage && !imgFailed ? (
                 <img
-                  src={portfolioConfig.personal.profileImage}
+                  src={resolveAssetUrl(portfolioConfig.personal.profileImage)}
                   alt={portfolioConfig.personal.profileImageAlt}
                   loading="lazy"
                   referrerPolicy="no-referrer"

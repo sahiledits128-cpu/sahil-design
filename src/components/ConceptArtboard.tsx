@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { PortfolioProject } from '../config/portfolioConfig';
+import { resolveAssetUrl, type PortfolioProject } from '../config/portfolioConfig';
 
 interface ConceptArtboardProps {
   theme: PortfolioProject['artboardTheme'];
@@ -377,7 +377,7 @@ export function ProjectVisual({ project, className = '', fit }: ProjectVisualPro
           : 'object-cover object-top';
     return (
       <img
-        src={project.image}
+        src={resolveAssetUrl(project.image)}
         alt={project.imageAlt || project.title}
         loading="lazy"
         referrerPolicy="no-referrer"
