@@ -72,6 +72,18 @@ export function AboutSection() {
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-zinc-400">Experience</dt>
+                <dd className="font-mono font-medium text-white tabular-nums text-right">
+                  {portfolioConfig.personal.experienceLabel}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-zinc-400">Clients Served</dt>
+                <dd className="font-mono font-medium text-white tabular-nums text-right">
+                  {portfolioConfig.personal.clientsLabel}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-zinc-400">Digital Reach</dt>
                 <dd className="font-mono font-medium text-[#60A5FA] tabular-nums text-right">
                   {portfolioConfig.personal.digitalReach}

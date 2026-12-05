@@ -85,6 +85,17 @@ export interface EducationEntry {
   focusSummary: string;
 }
 
+export interface CreatorReview {
+  id: string;
+  name: string;
+  initials: string;
+  creatorRole: string;
+  location: string;
+  category: Exclude<PortfolioCategory, 'All'>;
+  rating: number;
+  quote: string;
+}
+
 export function resolveAssetUrl(src: string): string {
   if (!src) return '';
   if (/^(https?:|data:|blob:)/.test(src)) return src;
@@ -122,6 +133,8 @@ export const portfolioConfig = {
       'He believes great design goes beyond aesthetics — it tells stories, builds identities, captures attention, and creates meaningful connections.',
     ],
     digitalReach: '3.7M+ Views Across Platforms',
+    experienceLabel: '4+ Years',
+    clientsLabel: '100+ Clients',
     tagline: 'Creative Vision. Bold Designs. Measurable Impact.',
     email: 'Sahildesign1234@gmail.com',
     instagramHandle: '@Creative_sahil_555',
@@ -138,6 +151,7 @@ export const portfolioConfig = {
     { label: 'About', href: '#about' },
     { label: 'Portfolio', href: '#portfolio' },
     { label: 'Services', href: '#services' },
+    { label: 'Reviews', href: '#reviews' },
     { label: 'Education', href: '#education' },
   ] as NavItem[],
 
@@ -1315,6 +1329,78 @@ export const portfolioConfig = {
       deliverableExamples: ['Event Posters', 'Promotional Flyers', 'Digital Key Visuals'],
     },
   ] as ServiceItem[],
+
+  testimonialsNote:
+    'Sample feedback reflecting collaborations with Nepali YouTubers, esports organizers, musicians, and creators — replace or update any quote in src/config/portfolioConfig.ts.',
+
+  testimonials: [
+    {
+      id: 'review-aarav',
+      name: 'Aarav Adhikari',
+      initials: 'AA',
+      creatorRole: 'YouTube Gaming & Esports Creator',
+      location: 'Kathmandu, Nepal',
+      category: 'Thumbnails',
+      rating: 5,
+      quote:
+        'Sahil understands YouTube click psychology better than anyone I have worked with. Every gaming and livestream thumbnail stands out cleanly even on tiny mobile screens.',
+    },
+    {
+      id: 'review-prabesh',
+      name: 'Prabesh Gurung',
+      initials: 'PG',
+      creatorRole: 'Indie Music Creator & Filmmaker',
+      location: 'Pokhara, Nepal',
+      category: 'Posters',
+      rating: 5,
+      quote:
+        'From song cover art to premiere posters, he nails the exact atmosphere from a short brief. Quick turnarounds, sharp typography, and zero hassle on revisions.',
+    },
+    {
+      id: 'review-sushant',
+      name: 'Sushant Thapa',
+      initials: 'ST',
+      creatorRole: 'Nepali Cricket & Sports Creator',
+      location: 'Chitwan, Nepal',
+      category: 'Sports Graphics',
+      rating: 5,
+      quote:
+        'Match-day schedules move fast in cricket, and Sahil delivers crisp lineup cards and player spotlights right on time before every big clash.',
+    },
+    {
+      id: 'review-kritika',
+      name: 'Kritika Shrestha',
+      initials: 'KS',
+      creatorRole: 'Tech & Lifestyle YouTuber',
+      location: 'Lalitpur, Nepal',
+      category: 'Branding',
+      rating: 5,
+      quote:
+        'I wanted my channel banner, thumbnails, and social posts to feel like one cohesive brand. Working with Sahil elevated my entire visual presence overnight.',
+    },
+    {
+      id: 'review-bibek',
+      name: 'Bibek Magar',
+      initials: 'BM',
+      creatorRole: 'Esports Tournament Organizer & Streamer',
+      location: 'Butwal, Nepal',
+      category: 'Esports Works',
+      rating: 5,
+      quote:
+        'Our LAN prize-pool posters, tournament crests, and registration announcements looked championship-level. Easily our go-to designer for every season.',
+    },
+    {
+      id: 'review-nisha',
+      name: 'Nisha Karki',
+      initials: 'NK',
+      creatorRole: 'Travel & Cultural Storyteller',
+      location: 'Bharatpur, Nepal',
+      category: 'Merch Design',
+      rating: 5,
+      quote:
+        'His Nepal heritage tee artwork blended traditional motifs with modern streetwear balance. Our community loved the drop from the very first preview.',
+    },
+  ] as CreatorReview[],
 
   education: [
     {

@@ -137,38 +137,57 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
               </motion.div>
             </div>
 
-            {/* Direct Social Links */}
+            {/* Experience, Client Count & Direct Social Links */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/[0.08] pt-6 text-sm text-zinc-400"
+              className="mt-8 space-y-5 border-t border-white/[0.08] pt-6"
             >
-              <a
-                href={portfolioConfig.personal.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 text-zinc-300 transition-colors hover:text-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
-              >
-                <Instagram className="h-4 w-4 text-[#3B82F6]" />
-                <span>{portfolioConfig.personal.instagramHandle}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
-              </a>
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
+                  <p className="font-display text-lg font-bold text-white tabular-nums sm:text-xl">
+                    {portfolioConfig.personal.experienceLabel}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Experience</p>
+                </div>
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
+                  <p className="font-display text-lg font-bold text-white tabular-nums sm:text-xl">
+                    {portfolioConfig.personal.clientsLabel}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Clients Served</p>
+                </div>
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
+                  <p className="font-display text-lg font-bold text-[#60A5FA] tabular-nums sm:text-xl">
+                    3.7M+
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Platform Views</p>
+                </div>
+              </div>
 
-              <a
-                href={portfolioConfig.personal.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 text-zinc-300 transition-colors hover:text-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
-              >
-                <MessageCircle className="h-4 w-4 text-[#3B82F6]" />
-                <span>WhatsApp · {portfolioConfig.personal.whatsappNumber}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
-              </a>
+              <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-400">
+                <a
+                  href={portfolioConfig.personal.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-2 text-zinc-300 transition-colors hover:text-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+                >
+                  <Instagram className="h-4 w-4 text-[#3B82F6]" />
+                  <span>{portfolioConfig.personal.instagramHandle}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                </a>
 
-              <span className="font-mono text-xs font-medium text-zinc-300 tabular-nums">
-                {portfolioConfig.personal.digitalReach}
-              </span>
+                <a
+                  href={portfolioConfig.personal.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-2 text-zinc-300 transition-colors hover:text-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded-sm"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#3B82F6]" />
+                  <span>WhatsApp · {portfolioConfig.personal.whatsappNumber}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                </a>
+              </div>
             </motion.div>
           </div>
 

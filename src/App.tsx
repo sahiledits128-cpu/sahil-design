@@ -13,6 +13,7 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ServicesSection } from './components/ServicesSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { EducationSection } from './components/EducationSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -41,6 +42,7 @@ export default function App() {
           <AboutSection />
           <PortfolioSection onSelectProject={setSelectedProject} />
           <ServicesSection onSelectService={setSelectedServiceType} />
+          <TestimonialsSection />
           <EducationSection />
           <ContactSection preselectedProjectType={selectedServiceType} />
         </main>
