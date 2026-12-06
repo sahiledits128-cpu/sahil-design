@@ -80,13 +80,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </button>
             </div>
 
-            {/* Visual Preview Frame */}
+            {/* Visual Preview Frame (Exact Natural Proportions) */}
             <div
-              className={`mt-6 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 ${
-                project.visualSurface === 'light' ? 'bg-white' : 'bg-[#050505]'
-              }`}
+              className={`mt-6 w-full overflow-hidden rounded-xl border border-white/10 ${
+                project.image ? '' : 'aspect-[16/10]'
+              } ${project.visualSurface === 'light' ? 'bg-white' : 'bg-[#050505]'}`}
             >
-              <ProjectVisual project={project} fit={project.image ? 'contain' : 'cover'} />
+              <ProjectVisual project={project} fit={project.image ? 'natural' : 'cover'} />
             </div>
 
             {project.isConceptPlaceholder && (

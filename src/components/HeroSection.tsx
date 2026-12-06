@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowDownRight, ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Instagram, MessageCircle } from 'lucide-react';
 import { portfolioConfig, type PortfolioProject } from '../config/portfolioConfig';
 import { ProjectVisual } from './ConceptArtboard';
 import { MagneticButton } from './MagneticButton';
@@ -16,6 +16,22 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
 
   const [roleIndex, setRoleIndex] = useState(0);
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
+  const [showcasePaused, setShowcasePaused] = useState(false);
+
+  const stepFeatured = useCallback(
+    (delta: number) => {
+      if (featuredProjects.length <= 1) return;
+      setSlideDirection(delta >= 0 ? 1 : -1);
+      setFeaturedIndex((prev) => (prev + delta + featuredProjects.length) % featuredProjects.length);
+    },
+    [featuredProjects.length]
+  );
+
+  const selectFeatured = (idx: number) => {
+    setSlideDirection(idx >= featuredIndex ? 1 : -1);
+    setFeaturedIndex(idx);
+  };
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -24,6 +40,14 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
     }, 2800);
     return () => window.clearInterval(roleTimer);
   }, [roles.length, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (shouldReduceMotion || showcasePaused || featuredProjects.length <= 1) return;
+    const slideTimer = window.setInterval(() => {
+      stepFeatured(1);
+    }, 4200);
+    return () => window.clearInterval(slideTimer);
+  }, [featuredProjects.length, shouldReduceMotion, showcasePaused, stepFeatured]);
 
   const activeFeatured = featuredProjects[featuredIndex] ?? portfolioConfig.projects[0];
 
@@ -144,21 +168,21 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
               transition={{ duration: 0.5, delay: 0.32 }}
               className="mt-8 space-y-5 border-t border-white/[0.08] pt-6"
             >
-              <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
-                  <p className="font-display text-lg font-bold text-white tabular-nums sm:text-xl">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-2.5 py-2.5 sm:px-3.5 sm:py-3">
+                  <p className="font-display text-base font-bold text-white tabular-nums sm:text-xl">
                     {portfolioConfig.personal.experienceLabel}
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Experience</p>
                 </div>
-                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
-                  <p className="font-display text-lg font-bold text-white tabular-nums sm:text-xl">
-                    {portfolioConfig.personal.clientsLabel}
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-2.5 py-2.5 sm:px-3.5 sm:py-3">
+                  <p className="font-display text-base font-bold text-white tabular-nums sm:text-xl">
+                    100+
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Clients Served</p>
                 </div>
-                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-3.5 py-3">
-                  <p className="font-display text-lg font-bold text-[#60A5FA] tabular-nums sm:text-xl">
+                <div className="rounded-xl border border-white/[0.08] bg-[#0C0D12] px-2.5 py-2.5 sm:px-3.5 sm:py-3">
+                  <p className="font-display text-base font-bold text-[#60A5FA] tabular-nums sm:text-xl">
                     3.7M+
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Platform Views</p>
@@ -198,9 +222,13 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
             transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col lg:col-span-5"
           >
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0C0D12] p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-3 pb-3">
-                <div className="text-xs font-medium text-zinc-400">
+            <div
+              onMouseEnter={() => setShowcasePaused(true)}
+              onMouseLeave={() => setShowcasePaused(false)}
+              className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0C0D12] p-4 sm:p-5"
+            >
+              <div className="flex items-center justify-between gap-2 pb-3">
+                <div className="min-w-0 truncate text-xs font-medium text-zinc-400">
                   <span>Featured Showcase</span>
                   <span className="mx-1.5 text-zinc-600" aria-hidden="true">
                     ·
@@ -208,7 +236,15 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
                   <span className="text-zinc-300">{activeFeatured.category}</span>
                 </div>
 
-                <div className="flex items-center gap-1" role="tablist" aria-label="Switch featured preview">
+                <div className="flex items-center gap-1 shrink-0" role="tablist" aria-label="Switch featured preview">
+                  <button
+                    type="button"
+                    onClick={() => stepFeatured(-1)}
+                    aria-label="Previous featured project"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.04] text-zinc-400 transition-colors hover:bg-white/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
                   {featuredProjects.map((project, idx) => (
                     <button
                       key={project.id}
@@ -216,7 +252,7 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
                       role="tab"
                       aria-selected={idx === featuredIndex}
                       aria-label={`Show featured concept ${idx + 1}: ${project.title}`}
-                      onClick={() => setFeaturedIndex(idx)}
+                      onClick={() => selectFeatured(idx)}
                       className={`h-7 min-w-[28px] rounded-md px-2 font-mono text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
                         idx === featuredIndex
                           ? 'bg-[#2563EB] text-white'
@@ -226,15 +262,49 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
                       0{idx + 1}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => stepFeatured(1)}
+                    aria-label="Next featured project"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.04] text-zinc-400 transition-colors hover:bg-white/[0.09] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => onSelectProject(activeFeatured)}
-                className="group relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-xl border border-white/10 bg-[#050505] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                className={`group relative flex w-full flex-1 items-center justify-center overflow-hidden rounded-xl border border-white/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                  activeFeatured.image ? 'min-h-[240px] bg-[#050505]' : 'aspect-[4/3] bg-[#050505]'
+                } ${activeFeatured.visualSurface === 'light' ? 'bg-white' : ''}`}
               >
-                <ProjectVisual project={activeFeatured} className="transition-transform duration-300 group-hover:scale-[1.02]" />
+                <AnimatePresence mode="wait" initial={false} custom={slideDirection}>
+                  <motion.div
+                    key={activeFeatured.id}
+                    custom={slideDirection}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, x: slideDirection * 40 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: slideDirection * -40 }
+                    }
+                    transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+                    className="flex w-full items-center justify-center"
+                  >
+                    <ProjectVisual
+                      project={activeFeatured}
+                      fit={activeFeatured.image ? 'contain-bounded' : 'cover'}
+                      className="transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <span className="text-xs font-medium text-white">Open Case Study</span>

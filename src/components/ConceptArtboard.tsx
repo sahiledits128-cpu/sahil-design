@@ -361,7 +361,7 @@ export function ConceptArtboard({ theme, title }: ConceptArtboardProps) {
 interface ProjectVisualProps {
   project: PortfolioProject;
   className?: string;
-  fit?: 'cover' | 'contain' | 'cover-center';
+  fit?: 'cover' | 'contain' | 'cover-center' | 'natural' | 'contain-bounded';
 }
 
 export function ProjectVisual({ project, className = '', fit }: ProjectVisualProps) {
@@ -370,19 +370,24 @@ export function ProjectVisual({ project, className = '', fit }: ProjectVisualPro
   if (project.image && !imgFailed) {
     const effectiveFit = fit ?? project.visualFit ?? 'cover';
     const fitClass =
-      effectiveFit === 'contain'
-        ? 'object-contain object-center p-3'
-        : effectiveFit === 'cover-center'
-          ? 'object-cover object-center'
-          : 'object-cover object-top';
+      effectiveFit === 'natural'
+        ? 'block h-auto w-full'
+        : effectiveFit === 'contain-bounded'
+          ? 'mx-auto block max-h-[380px] sm:max-h-[420px] w-auto max-w-full object-contain'
+          : effectiveFit === 'contain'
+            ? 'h-full w-full object-contain object-center p-3'
+            : effectiveFit === 'cover-center'
+              ? 'h-full w-full object-cover object-center'
+              : 'h-full w-full object-cover object-top';
     return (
       <img
         src={resolveAssetUrl(project.image)}
         alt={project.imageAlt || project.title}
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className={`h-full w-full ${fitClass} ${className}`}
+        className={`${fitClass} ${className}`}
       />
     );
   }

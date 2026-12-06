@@ -46,7 +46,7 @@ export function EducationSection() {
                       <span>{edu.statusNote}</span>
                     </div>
                     <span className="font-mono text-xs text-zinc-400 tabular-nums">
-                      Class of {edu.graduationYear}
+                      {edu.completionBadge}
                     </span>
                   </div>
 

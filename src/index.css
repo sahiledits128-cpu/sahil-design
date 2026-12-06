@@ -73,11 +73,26 @@
   animation: marquee-scroll 34s linear infinite;
 }
 
+.animate-works-reel {
+  animation: marquee-scroll 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-works-reel:hover,
+.animate-works-reel:focus-within {
+  animation-play-state: paused;
+}
+
+.animate-works-reel-paused {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-works-reel {
     animation: none;
   }
 }

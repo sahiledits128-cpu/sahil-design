@@ -80,7 +80,8 @@ export interface EducationEntry {
   degree: string;
   institution: string;
   location: string;
-  graduationYear: string;
+  graduationYear?: string;
+  completionBadge: string;
   statusNote: string;
   focusSummary: string;
 }
@@ -111,6 +112,7 @@ export const portfolioConfig = {
     monogram: 'SD',
     role: 'Social Media Designer',
     rotatingRoles: [
+      'Graphic Designer',
       'Social Media Designer',
       'Sports Graphics Creator',
       'Thumbnail Designer',
@@ -135,6 +137,7 @@ export const portfolioConfig = {
     digitalReach: '3.7M+ Views Across Platforms',
     experienceLabel: '4+ Years',
     clientsLabel: '100+ Clients',
+    primaryTools: 'Adobe Photoshop · Adobe Illustrator',
     tagline: 'Creative Vision. Bold Designs. Measurable Impact.',
     email: 'Sahildesign1234@gmail.com',
     instagramHandle: '@Creative_sahil_555',
@@ -142,7 +145,7 @@ export const portfolioConfig = {
     whatsappNumber: '9701197180',
     whatsappDisplay: '+977 9701197180',
     whatsappUrl: 'https://wa.me/9779701197180',
-    profileImage: '/assets/aistudio/IMG_3616_7feb3b53.png',
+    profileImage: '/assets/aistudio/IMG_3616_7feb3b53.webp',
     profileImageAlt: 'Creative Mind portrait artwork of Sahil Ranabhat (Sahil Design), Social Media Designer from Bharatpur, Nepal',
   },
 
@@ -172,42 +175,42 @@ export const portfolioConfig = {
       title: 'Social Media Design',
       description: 'Feed carousels, promotional squares, and story layouts built for mobile legibility.',
       confirmedFocus: ['Instagram Carousels', 'Story Formats', 'Campaign Announcements'],
-      toolsNote: 'Editable tools slot — add your confirmed software in portfolioConfig.ts',
+      toolsNote: 'Adobe Photoshop · Adobe Illustrator',
     },
     {
       id: 'sports-graphics',
       title: 'Sports Graphics',
       description: 'High-energy athletic compositions designed for clarity on fast-moving social feeds.',
       confirmedFocus: ['Match-Day Creatives', 'Player Spotlights', 'Scorecards & Lineups'],
-      toolsNote: 'Editable tools slot — add your confirmed software in portfolioConfig.ts',
+      toolsNote: 'Adobe Photoshop · Adobe Illustrator',
     },
     {
       id: 'thumbnails',
       title: 'Thumbnails',
       description: 'Focal hierarchy and expressive framing built to earn attention at small preview sizes.',
       confirmedFocus: ['YouTube Thumbnails', 'Creator Concepts', 'Title Contrast & Framing'],
-      toolsNote: 'Editable tools slot — add your confirmed software in portfolioConfig.ts',
+      toolsNote: 'Adobe Photoshop · Adobe Illustrator',
     },
     {
       id: 'branding',
       title: 'Branding',
       description: 'Cohesive marks, typography pairings, and visual systems for emerging creators and brands.',
       confirmedFocus: ['Wordmarks & Monograms', 'Color & Type Systems', 'Social Brand Kits'],
-      toolsNote: 'Editable tools slot — add your confirmed software in portfolioConfig.ts',
+      toolsNote: 'Adobe Illustrator · Adobe Photoshop',
     },
     {
       id: 'posters-campaigns',
       title: 'Posters & Campaigns',
       description: 'Editorial and event poster layouts balancing dramatic type with clear information flow.',
       confirmedFocus: ['Event Posters', 'Promotional Key Visuals', 'Print & Digital Formats'],
-      toolsNote: 'Editable tools slot — add your confirmed software in portfolioConfig.ts',
+      toolsNote: 'Adobe Photoshop · Adobe Illustrator',
     },
     {
       id: 'design-tools',
       title: 'Design Tools & Workflow',
-      description: 'Centralized placeholder ready for confirmed applications, plugins, and export pipelines.',
-      confirmedFocus: ['Add confirmed design tools', 'Raster & Vector workflows', 'Social export presets'],
-      toolsNote: 'No unconfirmed proficiency bars or scores shown — update when ready',
+      description: 'Production workflow built around industry-standard Adobe raster compositing and vector graphics tools.',
+      confirmedFocus: ['Adobe Photoshop', 'Adobe Illustrator', 'Print & Digital Export'],
+      toolsNote: 'Adobe Photoshop · Adobe Illustrator',
     },
   ] as SkillGroup[],
 
@@ -229,8 +232,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Warm amber radial lighting, multi-player cutout layering, bold Match Day display typography, and an organized partner strip along the base.',
       deliverables: ['Match-Day Social Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/image__11__123d6e87.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/image__11__123d6e87.webp',
       imageAlt: 'Chitwan Rhinos vs Karnali Yaks Match Day sports graphic by Sahil Design',
       artboardTheme: 'sports-matchday',
       aspectClass: 'aspect-[4/3]',
@@ -252,8 +255,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Ornate gold portrait framing, dual flag integration, layered action silhouette with lion and rhino symbolism, and deep crimson-amber lighting.',
       deliverables: ['Instagram Player Spotlight Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/_2Fuploads_2Fgallery_2F1790563018972-Sikandar-Raza-abi_4fdbc64d.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/_2Fuploads_2Fgallery_2F1790563018972-Sikandar-Raza-abi_4fdbc64d.webp',
       imageAlt: 'Sikandar Raza Chitwan Rhinos player spotlight graphic by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -275,8 +278,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Bilingual headline lockup, icon-led requirement checklist, high-contrast green callout bar, and grounded campus photography.',
       deliverables: ['Instagram / Facebook Promotional Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/448719017_856282763186389_8060079344510068901_n_731925ca.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/448719017_856282763186389_8060079344510068901_n_731925ca.webp',
       imageAlt: 'Coventry University 12,000 GBP Scholarship social media post designed by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -298,8 +301,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Diagonal split lighting, crisp rim outline around the presenter, angled app icon framing, and central VS focal anchor.',
       deliverables: ['16:9 YouTube Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/TEST_1_WITH_COLOUR_GRADE_b367fd34.jpeg',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/TEST_1_WITH_COLOUR_GRADE_b367fd34.webp',
       imageAlt: 'Piano App vs Playground Sessions YouTube comparison thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -321,8 +324,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Saturated daylight sky contrast, condensed two-tone victory typography, dynamic motion dust, and layered background landmark framing.',
       deliverables: ['Victory Celebration Poster'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/CHITWAN_REHINOS.png_CR_55bc764a.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/CHITWAN_REHINOS.png_CR_55bc764a.webp',
       imageAlt: 'Chitwan Rhinos Victory celebration poster by Sahil Design',
       artboardTheme: 'event-poster',
       aspectClass: 'aspect-[4/3]',
@@ -344,8 +347,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Deep burgundy-to-orange atmospheric gradient, clean jersey color grading, and bold two-tone condensed name typography.',
       deliverables: ['Player Announcement Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/_2Fuploads_2Fgallery_2F1790397365662-769736257_28094226116881795_7158808237152423067_n_61608172.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/_2Fuploads_2Fgallery_2F1790397365662-769736257_28094226116881795_7158808237152423067_n_61608172.webp',
       imageAlt: 'Welcome Back Ravi Bopara Chitwan Rhinos sports graphic by Sahil Design',
       artboardTheme: 'sports-lineup',
       aspectClass: 'aspect-[4/3]',
@@ -367,8 +370,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Clean cool-blue studio grade, crisp layered product stack, high-contrast yellow-white headline banner, and uniform bottom brand badges.',
       deliverables: ['16:9 YouTube Review Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/TEST_2_WITH_COLOUR_GRADE_c80865cd.jpeg',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/TEST_2_WITH_COLOUR_GRADE_c80865cd.webp',
       imageAlt: 'Best Mattress Brand YouTube review thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -390,8 +393,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Split-tone dual portrait compositing, fractured 3D emblem centerpiece, bold distressed red banner, and glowing skyline depth.',
       deliverables: ['16:9 Documentary YouTube Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/TATA_THE_END_328770f6.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/TATA_THE_END_328770f6.webp',
       imageAlt: 'TATA The End documentary style YouTube thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -413,8 +416,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Fiery stadium backdrop, multi-scale player portrait compositing, bold condensed orange-white derby typography, and structured sponsor lockup.',
       deliverables: ['Derby Match-Day Social Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_2.39.50_PM_2dfdb4a2.jpeg',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/WhatsApp_Image_2026-12-05_at_2.39.50_PM_2dfdb4a2.webp',
       imageAlt: 'Bagmati Derby Chitwan Rhinos vs Kathmandu Gorkhas sports graphic by Sahil Design',
       artboardTheme: 'sports-matchday',
       aspectClass: 'aspect-[4/3]',
@@ -436,8 +439,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Warm sepia-to-teal atmosphere, subtle paper grain frame, layered cast cutouts, and expressive crimson Devanagari lettering.',
       deliverables: ['16:9 YouTube Music Video Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/image__12__8ffe1326.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/image__12__8ffe1326.webp',
       imageAlt: 'Soch Band Bhulna Sakdina Official Music Video YouTube thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -459,8 +462,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Sun-drenched rim flare, shallow foreground floral depth, expressive red-and-black Devanagari brush lettering, and subtle crest ornamentation.',
       deliverables: ['16:9 YouTube Music Video Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/kataav_music_video__final_4a02163d.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/kataav_music_video__final_4a02163d.webp',
       imageAlt: 'Kataav Maya Ke Ho music video YouTube thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -482,8 +485,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Seamless three-character boat composition, matched tropical color grading on the creator portrait, and punchy saturated sky tones.',
       deliverables: ['16:9 YouTube Livestream Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/Tropical_GTA_V_Livestream_Action_6e4318ae.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/Tropical_GTA_V_Livestream_Action_6e4318ae.webp',
       imageAlt: 'GTA VI Tropical Livestream YouTube gaming thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -505,8 +508,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Dark storm cloud composite, sharp aircraft isolation, blurred foreground crowd for scale, and bold red highlight block.',
       deliverables: ['16:9 Documentary YouTube Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/THUMBNAIL_ea77a2db.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/THUMBNAIL_ea77a2db.webp',
       imageAlt: 'Yeti Airlines Whats Went Wrong documentary YouTube thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -528,8 +531,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Vibrant green backdrop contrast, distressed red-black headline blocks, Boudhanath Stupa cutout over banknotes, and directional map arrow.',
       deliverables: ['16:9 YouTube Feature Thumbnail'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/CR_dd9623b6.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/CR_dd9623b6.webp',
       imageAlt: 'The Nepal Richest City documentary YouTube thumbnail by Sahil Design',
       artboardTheme: 'thumbnail-creator',
       aspectClass: 'aspect-[16/10]',
@@ -551,8 +554,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Deep teal atmospheric backdrop, layered player sizing for visual hierarchy, clean Matchday typography, and structured sponsor bar.',
       deliverables: ['Match-Day Social Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/image__13__11197c86.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/image__13__11197c86.webp',
       imageAlt: 'Chitwan Rhinos vs Pokhara Avengers Matchday sports graphic by Sahil Design',
       artboardTheme: 'sports-matchday',
       aspectClass: 'aspect-[4/3]',
@@ -574,8 +577,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Modular 3-column player portrait grid, oversized vertical RHINOS watermark typography, and warm orange-charcoal depth.',
       deliverables: ['Starting XI Social Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/916226706_959110010390632_2401031751344710484_n_225e0c0a.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/916226706_959110010390632_2401031751344710484_n_225e0c0a.webp',
       imageAlt: 'Chitwan Rhinos Starting XI squad lineup sports graphic by Sahil Design',
       artboardTheme: 'sports-lineup',
       aspectClass: 'aspect-[4/3]',
@@ -597,8 +600,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Shallow depth-of-field cricket ball foreground, subtle background celebration silhouette, and strong white-orange typographic hierarchy.',
       deliverables: ['Player Achievement Social Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/920963436_3732314970264717_7371502714077164692_n_3ab3f296.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/920963436_3732314970264717_7371502714077164692_n_3ab3f296.webp',
       imageAlt: 'Congratulations Rijan Dhakal Golden Cap Winner sports graphic by Sahil Design',
       artboardTheme: 'sports-matchday',
       aspectClass: 'aspect-[4/3]',
@@ -620,8 +623,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Warm stadium light streaks, dual-scale portrait and action cutout layering, and high-contrast white condensed player name.',
       deliverables: ['Player Award Social Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/916013219_2465290777547297_3804322366605401903_n_b8a77702.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/916013219_2465290777547297_3804322366605401903_n_b8a77702.webp',
       imageAlt: 'Kamil Mishara Energetic Player of the Tournament sports graphic by Sahil Design',
       artboardTheme: 'sports-lineup',
       aspectClass: 'aspect-[4/3]',
@@ -643,8 +646,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Double-exposure mountain and stupa masking inside NEPAL display letters, textured parchment grain, and rescue helicopter focal point.',
       deliverables: ['Social Awareness Campaign Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/Artboard_fsfsdfv__1__c32ab082.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/Artboard_fsfsdfv__1__c32ab082.webp',
       imageAlt: 'Nepal Will Rise Again social awareness campaign graphic by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -666,8 +669,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Split warm-cream and textured-crimson layout, directional hand-drawn arrow cue, and bold price list banner.',
       deliverables: ['Instagram / Facebook Promotional Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/crr_93f1bc1a.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/crr_93f1bc1a.webp',
       imageAlt: 'Sri Dwaraka Special Andhra Thali restaurant social media post by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -689,8 +692,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Teal-indigo ambient light wash, vintage distressed edge framing, glowing valley bokeh, and bespoke Devanagari title treatment.',
       deliverables: ['Square Cover Art & Social Release Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/katav_cover_f48fb532.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/katav_cover_f48fb532.webp',
       imageAlt: 'Kataav Jhamaka Sajh Haru cover art and social post by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -712,8 +715,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Deep royal-blue backdrop, diagonal Admission Ongoing tape accents, layered student portraits, and structured bottom contact strip.',
       deliverables: ['Social Media Admission Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/ismt.png_cr_b354e21c.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/ismt.png_cr_b354e21c.webp',
       imageAlt: 'ISMT College Chitwan BSc.IT admission social media post by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -735,8 +738,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Smooth blue radial gradient, balanced white-yellow Nepali typography, clean portrait integration, and centered vote count lockup.',
       deliverables: ['Social Announcement Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/POLITICS_4c1e6621.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/POLITICS_4c1e6621.webp',
       imageAlt: 'Ranju Darshana Hardik Badhai social media post by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -758,8 +761,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Diagonal emerald-white split layout, dotted halftone texture, clear stream typography, and prominent QR scan box.',
       deliverables: ['Square Admission Social Post'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/g_c_85deb74b.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/g_c_85deb74b.webp',
       imageAlt: 'Greenland Public School +2 Pre-Registration social media post by Sahil Design',
       artboardTheme: 'social-campaign',
       aspectClass: 'aspect-[4/3]',
@@ -781,8 +784,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Deep royal-blue backdrop, monochrome band cutout framed inside torn paper textures, ornate gold KATAAV logotype, and clear schedule footer.',
       deliverables: ['Event Premiere Poster'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/H_e61840f0.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/H_e61840f0.webp',
       imageAlt: 'Kataav Swakhyat Music Video Premiere event poster by Sahil Design',
       artboardTheme: 'event-poster',
       aspectClass: 'aspect-[4/3]',
@@ -804,8 +807,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Replaced the letter O with framed camera aperture, lens, and camera silhouettes paired with bold geometric sans typography and balanced tagline rules.',
       deliverables: ['Primary Wordmark', 'Multi-Surface Variants', 'Icon System'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/WhatsApp_Image_2026-08-21_at_5.19.19_PM_7497adb3.jpeg',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/WhatsApp_Image_2026-08-21_at_5.19.19_PM_7497adb3.webp',
       imageAlt: 'Blone Gallery multi-variant camera lens logo sheet by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -829,8 +832,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Interlocked S.S letterforms shaped with leaf veins and tilled earth curves around a centered sun emblem, grounded by balanced green and earth-brown typography.',
       deliverables: ['Primary Brand Logo', 'Monogram Emblem'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/logo__3__a482018e.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/logo__3__a482018e.webp',
       imageAlt: 'S.S Krishi Farm agricultural brand logo by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -854,8 +857,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Paired a high-detail green rider and orange dirt bike illustration above heavy beveled orange lettering framed inside an angular black shield.',
       deliverables: ['Illustrated Mascot Logo', 'Die-Cut Sticker Crest'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/logo_1_bb3c0249.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/logo_1_bb3c0249.webp',
       imageAlt: 'The Dirt Modification motocross mascot logo by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -879,8 +882,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Integrated multi-tower silhouettes rising from a pitched roof frame enclosing the P monogram, balanced beside bold uppercase wordmark and clean descriptor lines.',
       deliverables: ['Architectural Emblem', 'Primary Wordmark Lockup'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/architecture_copy-Recovered__e-Recovered77__1__84e67528.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/architecture_copy-Recovered__e-Recovered77__1__84e67528.webp',
       imageAlt: 'PUB Projects Studio architecture brand identity on deep teal by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -904,8 +907,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Combined snow-capped mountain ridges, crimson-and-navy shield geometry, sun-and-moon flag emblems, angled bat strokes, and stacked condensed typography.',
       deliverables: ['Channel Shield Logo', 'Typography Lockup'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/LOGO22__1___1__3b1cf001.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/LOGO22__1___1__3b1cf001.webp',
       imageAlt: 'Nepali Cricket Scoreboard 123/6 shield crest logo by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -929,8 +932,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Blended a crisp water droplet and sparkle bubbles directly into a fluid RN ribbon inside a sweeping blue-green ring beside structured uppercase typography.',
       deliverables: ['Horizontal Brand Lockup', 'Watermark Version'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/logo_watermark_1d8612ad.jpg',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/logo_watermark_1d8612ad.webp',
       imageAlt: 'Roj & Nish Pty Ltd Laundry Service horizontal logo lockup by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -954,8 +957,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Centered the gradient RN monogram above the corporate title and ESTD 2024 rules inside overlapping dynamic aqua-to-emerald orbital rings.',
       deliverables: ['Circular Brand Badge', 'Avatar & Seal System'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/logo_laundry__1___2__bb7ba1d5.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/logo_laundry__1___2__bb7ba1d5.webp',
       imageAlt: 'Roj & Nish Pty Ltd Laundry Service circular badge logo by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -979,8 +982,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Constructed an armored hexagonal crest with icy silver-white extruded display type, electric-blue bevels, and integrated Pause Events sub-branding.',
       deliverables: ['Tournament Crest', 'Broadcast Identity Badge'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/tournament_logo_58227cee.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/tournament_logo_58227cee.webp',
       imageAlt: 'The Pause Series Winter Showdown tournament crest logo by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -1004,8 +1007,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Illustrated a welcoming Nepalese host over Boudhanath Stupa, temple silhouettes, and snow peaks inside an arched emblem, supported by menu, wall sign, badge, and monochrome lockups.',
       deliverables: ['Primary Illustrated Crest', 'Signage & Menu Lockups', 'App Icons & Merch'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/THIRD_KIT_b7ecd362.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/THIRD_KIT_b7ecd362.webp',
       imageAlt: 'Himalaya Moms brand identity concept sheet with logo, signage, menu, and cap mockups by Sahil Design',
       artboardTheme: 'brand-identity',
       aspectClass: 'aspect-[4/3]',
@@ -1029,8 +1032,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Royal-blue arena backdrop with gold-outlined Free Fire characters, flame-textured prize numerals, and a structured partner bar.',
       deliverables: ['Tournament Poster', 'Sponsor Strip Layout'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/2_fd_4b49f889.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/2_fd_4b49f889.webp',
       imageAlt: 'Kazi Esports Expert LAN Season-1 1,00,000 NPR Free Fire tournament poster by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1054,8 +1057,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Golden sunset-to-cyan sky contrast framing the helmeted driver, transport plane silhouette, and angled flame-orange Coming Soon headline.',
       deliverables: ['Teaser Poster', 'Key Visual'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/motiobn_blur_cg_3a48bee4.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/motiobn_blur_cg_3a48bee4.webp',
       imageAlt: 'Pause Events Coming Soon PUBG tournament teaser key visual by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1079,8 +1082,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Deep cobalt backdrop anchoring high-contrast yellow display typography, a crimson-draped mystery object, and regional pin graphic.',
       deliverables: ['Social Teaser Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/COPY_TOUR_562f1233.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/COPY_TOUR_562f1233.webp',
       imageAlt: 'Kazi Esports LAN Event get ready teaser graphic by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1104,8 +1107,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Razor-edged gold bevel trim framing a polygonal golden crown, gradient blue EXPERT lettering, and stacked Season-1 lockup.',
       deliverables: ['Tournament Crest', 'Esports Badge'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/Expert_LAN_Season-1_Logo_Design__1__1c86d2d3.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/Expert_LAN_Season-1_Logo_Design__1__1c86d2d3.webp',
       imageAlt: 'Expert LAN Season-1 faceted crown esports crest by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1129,8 +1132,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Layered golden hero key art, intricate corner filigree borders, purple dotted display typography, and repeating bottom ticker strip.',
       deliverables: ['Tournament Status Post', 'Broadcast Frame'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/REG_END_52139183.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/REG_END_52139183.webp',
       imageAlt: 'Mobile Legends Bang Bang Golden Hour Cup Registration Closed graphic by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1154,8 +1157,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Side-framed hero illustration paired with centered violet headline type and four high-contrast orange answer banners.',
       deliverables: ['Community Engagement Graphic'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/QUIZ_6532b5fd.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/QUIZ_6532b5fd.webp',
       imageAlt: 'Mobile Legends Bang Bang Golden Hour Cup interactive quiz post by Sahil Design',
       artboardTheme: 'esports-works',
       aspectClass: 'aspect-[4/3]',
@@ -1179,8 +1182,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Topographic Nepal header band, vertical Devanagari caption along the left margin, and multi-panel monochrome woodcut frames.',
       deliverables: ['Apparel Graphic', 'Chest Print Mockup'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/7_0130e6b1.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/7_0130e6b1.webp',
       imageAlt: 'White oversized streetwear tee featuring Nepal Where Heritage Meets Himalaya print by Sahil Design',
       artboardTheme: 'merch-design',
       aspectClass: 'aspect-[4/3]',
@@ -1203,8 +1206,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Symmetric ornamental headdress and patterned border rendered in vermilion, warm gold, and charcoal ink beneath bold KUMARI block lettering.',
       deliverables: ['Character Print Graphic', 'Apparel Mockup'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/5_7546dace.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/5_7546dace.webp',
       imageAlt: 'Cream oversized tee featuring illustrated Kumari portrait graphic by Sahil Design',
       artboardTheme: 'merch-design',
       aspectClass: 'aspect-[4/3]',
@@ -1227,8 +1230,8 @@ export const portfolioConfig = {
       creativeApproach:
         'Anchored the blooming scarlet cluster against a muted terracotta block framed by bold vertical LALIGURANS lettering and compact story copy.',
       deliverables: ['Botanical Apparel Print', 'Garment Mockup'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
-      image: '/assets/aistudio/8.2_4566aa64.png',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
+      image: '/assets/aistudio/8.2_4566aa64.webp',
       imageAlt: 'Cream oversized tee featuring Laligurans botanical illustration by Sahil Design',
       artboardTheme: 'merch-design',
       aspectClass: 'aspect-[4/3]',
@@ -1251,7 +1254,7 @@ export const portfolioConfig = {
       creativeApproach:
         'Replace this placeholder in src/config/portfolioConfig.ts or by uploading your merch artwork directly.',
       deliverables: ['Merch & Apparel Design'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
       image: '',
       imageAlt: 'Placeholder artboard for Merch Design Slot 04',
       artboardTheme: 'merch-design',
@@ -1274,7 +1277,7 @@ export const portfolioConfig = {
       creativeApproach:
         'Replace this placeholder in src/config/portfolioConfig.ts or by uploading your merch artwork directly.',
       deliverables: ['Merch & Apparel Design'],
-      toolsPlaceholder: 'Editable tools slot (add confirmed software in portfolioConfig.ts)',
+      toolsPlaceholder: 'Adobe Photoshop · Adobe Illustrator',
       image: '',
       imageAlt: 'Placeholder artboard for Merch Design Slot 05',
       artboardTheme: 'merch-design',
@@ -1409,11 +1412,40 @@ export const portfolioConfig = {
       institution: 'ISMT College',
       location: 'Nepal',
       graduationYear: '2028',
+      completionBadge: 'Class of 2028',
       statusNote: 'Expected Graduation: 2028',
       focusSummary:
         'Undergraduate Information Technology studies building analytical problem-solving, digital systems understanding, and technical precision alongside creative visual design practice.',
     },
+    {
+      id: 'plus-two-greenland',
+      degree: '+2 Pass (Higher Secondary)',
+      institution: 'Greenland Public School',
+      location: 'Bharatpur-12, Chitwan, Nepal',
+      completionBadge: 'Completed',
+      statusNote: '+2 Pass',
+      focusSummary:
+        'Completed higher secondary education at Greenland Public School while developing graphic design, digital branding, and social media visual production skills.',
+    },
+    {
+      id: 'see-greenland',
+      degree: 'SEE Pass (Secondary Education Examination)',
+      institution: 'Greenland Public School',
+      location: 'Bharatpur-12, Chitwan, Nepal',
+      completionBadge: 'Completed',
+      statusNote: 'SEE Pass',
+      focusSummary:
+        'Completed Secondary Education Examination (SEE) at Greenland Public School, Bharatpur-12, Chitwan, laying the foundation for creative design and computing.',
+    },
   ] as EducationEntry[],
+
+  analytics: {
+    /**
+     * Add your Google Analytics 4 Measurement ID (e.g. "G-XXXXXXXXXX") below,
+     * or set VITE_GA_MEASUREMENT_ID in your deployment environment variables.
+     */
+    googleAnalyticsId: '',
+  },
 
   contact: {
     heading: "Have a project in mind? Let's create something impactful.",

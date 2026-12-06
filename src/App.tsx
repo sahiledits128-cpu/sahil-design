@@ -3,9 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { PortfolioProject } from './config/portfolioConfig';
+import { initAnalytics, trackEvent } from './utils/analytics';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -23,6 +24,18 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [selectedServiceType, setSelectedServiceType] = useState<string | undefined>(undefined);
 
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  const handleSelectProject = (project: PortfolioProject) => {
+    setSelectedProject(project);
+    trackEvent('view_portfolio_project', {
+      project_id: project.id,
+      project_category: project.category,
+    });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#050505] text-[#FAFAFA]">
@@ -38,9 +51,9 @@ export default function App() {
         <Navbar />
 
         <main id="main-content">
-          <HeroSection onSelectProject={setSelectedProject} />
+          <HeroSection onSelectProject={handleSelectProject} />
           <AboutSection />
-          <PortfolioSection onSelectProject={setSelectedProject} />
+          <PortfolioSection onSelectProject={handleSelectProject} />
           <ServicesSection onSelectService={setSelectedServiceType} />
           <TestimonialsSection />
           <EducationSection />

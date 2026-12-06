@@ -30,6 +30,7 @@ export function AboutSection() {
                   src={resolveAssetUrl(portfolioConfig.personal.profileImage)}
                   alt={portfolioConfig.personal.profileImageAlt}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
                   className="block h-auto w-full object-contain"
@@ -84,6 +85,12 @@ export function AboutSection() {
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-zinc-400">Primary Tools</dt>
+                <dd className="font-medium text-white text-right">
+                  {portfolioConfig.personal.primaryTools}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-zinc-400">Digital Reach</dt>
                 <dd className="font-mono font-medium text-[#60A5FA] tabular-nums text-right">
                   {portfolioConfig.personal.digitalReach}
@@ -92,7 +99,7 @@ export function AboutSection() {
             </dl>
           </div>
 
-          {/* Right: Biography Narrative & Editable Skill Groups */}
+          {/* Right: Biography Narrative & Skill Groups */}
           <div className="flex flex-col justify-between lg:col-span-7">
             <div className="space-y-5">
               <p className="text-lg leading-relaxed text-zinc-100 sm:text-xl">
@@ -112,10 +119,10 @@ export function AboutSection() {
             <div className="mt-10 rounded-xl border border-white/[0.08] bg-[#0C0D12] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-base font-semibold text-white">
-                  Design Focus &amp; Editable Skill Groups
+                  Design Focus &amp; Core Software
                 </h3>
                 <span className="text-xs text-zinc-400">
-                  Confirmed focus areas · Editable in config
+                  {portfolioConfig.personal.primaryTools}
                 </span>
               </div>
 

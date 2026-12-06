@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import {
   portfolioConfig,
+  resolveAssetUrl,
   type PortfolioCategory,
   type PortfolioProject,
 } from '../config/portfolioConfig';
 import { ProjectVisual } from './ConceptArtboard';
+import { trackEvent } from '../utils/analytics';
 
 interface PortfolioSectionProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -40,14 +42,7 @@ function ProjectCard({ project, onSelect }: TiltCardProps) {
   };
 
   return (
-    <motion.div
-      layout={!shouldReduceMotion}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      style={{ perspective: 900 }}
-    >
+    <div className="mb-6 break-inside-avoid" style={{ perspective: 900 }}>
       <motion.button
         type="button"
         onClick={() => onSelect(project)}
@@ -63,15 +58,16 @@ function ProjectCard({ project, onSelect }: TiltCardProps) {
         }
         whileHover={shouldReduceMotion ? undefined : { y: -4 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0C0D12] text-left transition-colors duration-200 hover:border-[#3B82F6]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+        className="group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0C0D12] text-left transition-colors duration-200 hover:border-[#3B82F6]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
       >
         <div
-          className={`relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.08] ${
-            project.visualSurface === 'light' ? 'bg-white' : 'bg-[#050505]'
-          }`}
+          className={`relative w-full overflow-hidden border-b border-white/[0.08] ${
+            project.image ? '' : 'aspect-[4/3]'
+          } ${project.visualSurface === 'light' ? 'bg-white' : 'bg-[#050505]'}`}
         >
           <ProjectVisual
             project={project}
+            fit={project.image ? 'natural' : 'cover'}
             className="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
@@ -107,13 +103,34 @@ function ProjectCard({ project, onSelect }: TiltCardProps) {
           </div>
         </div>
       </motion.button>
-    </motion.div>
+    </div>
   );
 }
 
 export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('All');
+  const [reelPaused, setReelPaused] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const reelProjects = useMemo(() => {
+    const categoriesOrder: Exclude<PortfolioCategory, 'All'>[] = [
+      'Sports Graphics',
+      'Social Media Posts',
+      'Thumbnails',
+      'Branding',
+      'Posters',
+      'Esports Works',
+      'Merch Design',
+    ];
+    const picked: PortfolioProject[] = [];
+    for (const cat of categoriesOrder) {
+      const items = portfolioConfig.projects
+        .filter((p) => p.category === cat && Boolean(p.image))
+        .slice(0, 2);
+      picked.push(...items);
+    }
+    return picked;
+  }, []);
 
   const filteredProjects =
     activeCategory === 'All'
@@ -139,7 +156,78 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
               Selected visual work across sports graphics, social media posts, thumbnails, branding, posters, esports works, and merch design by Sahil Design.
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setReelPaused((prev) => !prev)}
+            aria-pressed={reelPaused}
+            className="inline-flex min-h-[38px] w-fit items-center gap-2 rounded-lg border border-white/10 bg-[#0C0D12] px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-[#3B82F6]/50 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+          >
+            {reelPaused ? <Play className="h-3.5 w-3.5 text-[#3B82F6]" /> : <Pause className="h-3.5 w-3.5 text-[#3B82F6]" />}
+            <span>{reelPaused ? 'Resume Work Slider' : 'Pause Work Slider'}</span>
+          </button>
         </motion.div>
+
+        {/* Continuous Horizontal Sliding Showcase Reel (Exact Proportions) */}
+        <div
+          aria-label="Continuous sliding showcase of selected works"
+          className="relative mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08090D] py-4"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#08090D] to-transparent sm:w-16"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#08090D] to-transparent sm:w-16"
+          />
+          <div
+            className={`animate-works-reel flex w-max gap-4 px-4 ${
+              reelPaused ? 'animate-works-reel-paused' : ''
+            }`}
+          >
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="flex shrink-0 gap-4">
+                {reelProjects.map((project) => (
+                  <button
+                    key={`${dupIdx}-${project.id}`}
+                    type="button"
+                    tabIndex={dupIdx === 1 ? -1 : 0}
+                    aria-hidden={dupIdx === 1}
+                    onClick={() => onSelectProject(project)}
+                    className="group relative flex w-fit min-w-[160px] shrink-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0C0D12] text-left transition-colors hover:border-[#3B82F6]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                  >
+                    <div
+                      className={`flex h-44 w-full items-center justify-center overflow-hidden sm:h-52 ${
+                        project.visualSurface === 'light' ? 'bg-white' : 'bg-[#050505]'
+                      }`}
+                    >
+                      <img
+                        src={resolveAssetUrl(project.image)}
+                        alt={project.imageAlt || project.title}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="block h-full w-auto max-w-none transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="flex w-0 min-w-full items-center justify-between gap-2 px-3 py-2.5">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[11px] font-medium text-[#60A5FA]">
+                          {project.category}
+                        </p>
+                        <p className="truncate font-display text-xs font-semibold text-white">
+                          {project.title}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-colors group-hover:text-white" />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Interactive Category Filter Controls */}
         <div
@@ -155,7 +243,10 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category);
+                  trackEvent('filter_portfolio_category', { category });
+                }}
                 className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
                   isActive
                     ? 'bg-[#2563EB] text-white'
@@ -168,13 +259,17 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
           })}
         </div>
 
-        {/* Project Grid */}
+        {/* Project Masonry Grid (Exact Uncropped Image Dimensions) */}
         {filteredProjects.length > 0 ? (
-          <motion.div
-            layout={!shouldReduceMotion}
-            className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeCategory}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -14 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 columns-1 gap-6 sm:columns-2 lg:columns-3"
+            >
               {filteredProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -182,8 +277,8 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                   onSelect={onSelectProject}
                 />
               ))}
-            </AnimatePresence>
-          </motion.div>
+            </motion.div>
+          </AnimatePresence>
         ) : (
           <div className="mt-8 rounded-2xl border border-white/10 bg-[#0C0D12] p-8 text-center">
             <p className="font-display text-lg font-semibold text-white">

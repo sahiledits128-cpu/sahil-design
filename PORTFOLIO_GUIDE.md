@@ -32,13 +32,17 @@ To receive direct form submissions without a custom server:
 1. Create a free form endpoint on Formspree or Web3Forms.
 2. Paste the endpoint URL into `portfolioConfig.contact.contactFormEndpoint`.
 
-## 5. Running Locally & Deployment (GitHub Pages / Vercel / Netlify)
-- Install dependencies: `npm install`
+## 5. Google Analytics 4 (GA4) Setup
+1. Create a Google Analytics 4 property and copy your **Measurement ID** (`G-XXXXXXXXXX`).
+2. Paste it into `portfolioConfig.analytics.googleAnalyticsId` in `src/config/portfolioConfig.ts` (or set `VITE_GA_MEASUREMENT_ID` in your hosting environment).
+
+## 6. Running Locally & Deployment (GitHub Pages / Custom `.com` Domain)
+- Install dependencies: `npm install --legacy-peer-deps`
 - Run locally: `npm run dev`
-- Production build: `npm run build` (outputs to `dist/` with relative `./` asset paths for GitHub Pages)
+- Production build: `npm run build` (outputs to `dist/` with WebP images and relative `./` paths)
 - **GitHub Pages (important — avoids blank white page)**:
   1. Do **not** set Pages Source to "Deploy from a branch (`main` / `root`)" — GitHub cannot run unbuilt `.tsx` source files directly.
   2. Push your repository to GitHub (the included `.github/workflows/deploy.yml` builds `dist/` automatically).
   3. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-  4. Re-run or push to `main` so the **Deploy Portfolio to GitHub Pages** workflow publishes `dist/`.
+- **Custom `.com` Domain**: Once you purchase a domain (e.g. `sahilranabhat.com` or `sahildesign.com`), add it under **Settings → Pages → Custom domain** and update the `<loc>` URL in `public/sitemap.xml` and `public/robots.txt`.
 - **Vercel / Netlify**: Connect the repository, keep build command `npm run build` and output directory `dist`.
